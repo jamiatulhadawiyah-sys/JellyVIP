@@ -1,0 +1,28 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:white;font-family:Arial}
+h1,h2{color:gold}
+input{padding:12px;border-radius:20px;background:#222;color:white;border:1px solid gold;margin:10px 0}
+button{background:gold;border:0;padding:10px;border-radius:20px;cursor:pointer;margin:5px}
+.box{background:#222;padding:25px;text-align:center;max-width:350px;margin:100px auto;border:1px solid gold;border-radius:15px}
+aside{position:fixed;background:#080808;width:170px;height:100vh;padding:20px;display:flex;flex-direction:column;gap:20px}
+aside a{color:white;text-decoration:none;cursor:pointer}
+aside a:hover{color:gold}
+aside button{margin-top:auto}
+main{margin-left:170px;padding:25px}
+header{display:flex;justify-content:space-between}
+.hero{background:linear-gradient(120deg,#80651b,#111);padding:30px;border-radius:15px;margin:20px 0}
+.hero h1{font-size:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.card{background:#292929;padding:20px;border-radius:10px;text-align:center;border:1px solid #66551f}
+section{margin:35px 0}
+.song{background:#292929;padding:12px;margin:8px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.song p{color:#aaa;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+aside{width:65px;padding:10px 5px;font-size:10px}
+aside h2{font-size:11px}
+aside a{text-align:center}
+main{margin-left:65px;padding:12px}
+.hero h1{font-size:28px}
+}
