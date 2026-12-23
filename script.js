@@ -1,58 +1,39 @@
 
 const $=id=>document.getElementById(id);
-let data=[
-["Fantastic Baby","BIGBANG"],
-["Bang Bang Bang","BIGBANG"],
-["Loser","BIGBANG"], 
-["Untitled","G-DRAGON"],
-["Eyes Nose Lips","TAEYANG"],
-["Wings","DAESUNG"]
-];
-let artists=["BIGBANG","G-DRAGON","T.O.P","TAEYANG","DAESUNG"];
+let songs=["Fantastic Baby","Bang Bang Bang","Haru Haru","Loser","Blue","Crooked","Ringa Linga"];
 
 function reg(){
-if(!user.value||!pass.value)return msg.innerText="Isi data!";
-localStorage.setItem("u",user.value);
-localStorage.setItem("p",pass.value);
+if(!u.value||!p.value)return msg.innerText="Isi data!";
+localStorage.setItem("user",u.value);
+localStorage.setItem("pass",p.value);
 msg.innerText="Berhasil daftar!";
 }
-
 function masuk(){
-if(user.value==localStorage.getItem("u")&&pass.value==localStorage.getItem("p")&&pass.value)
-{localStorage.setItem("active",user.value);openApp()}
-else msg.innerText="Login gagal!";
+if(u.value===localStorage.getItem("user")&&p.value===localStorage.getItem("pass")&&p.value){
+localStorage.setItem("active",u.value);openApp();
+}else msg.innerText="Login gagal!";
 }
-
 function openApp(){
 login.hidden=true;app.hidden=false;
-nama.innerText=localStorage.getItem("active");
-member.innerHTML=artists.map(a=>`<div class="card" onclick="filter('${a}')">${a}</div>`).join("");
-show(data);
+member.innerHTML=["BIGBANG","G-DRAGON","TAEYANG","DAESUNG","T.O.P"].map(a=>`<button onclick="filter('${a}')">${a}</button>`).join("");
+show(songs);
 }
-
 function show(d){
-list.innerHTML=d.map(s=>`<div class="song"><div>${s[0]}<p>${s[1]}</p></div><button onclick="yt('${s.join(" ")}')">▶</button></div>`).join("")||"Lagu tidak ditemukan";
+list.innerHTML=d.map(s=>`<div class="song">${s}<button onclick="yt('${s}')">▶</button></div>`).join("")||"Tidak ditemukan";
 }
-
 function filter(a){
-judul.innerText=a;show(data.filter(s=>s[1]==a));
+judul.innerText=a;
+show(a==="BIGBANG"?songs:a==="G-DRAGON"?["Crooked"]:a==="TAEYANG"?["Ringa Linga"]:[]);
 }
-
-function search(){
-judul.innerText="SEARCH RESULTS";
-let q=cari.value.toLowerCase();
-show(data.filter(s=>s.join(" ").toLowerCase().includes(q)));
+function cari(){
+let q=$("q").value.toLowerCase();
+show(songs.filter(s=>s.toLowerCase().includes(q)));
 }
-
 function yt(s){
-window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(s));
+window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(s+" BIGBANG"));
 }
-
 function out(){
 localStorage.removeItem("active");
 app.hidden=true;login.hidden=false;
 }
-
-window.onload=()=>{
-if(localStorage.getItem("active"))openApp();
-};
+window.onload=()=>{if(localStorage.getItem("active"))openApp()};
